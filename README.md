@@ -4,6 +4,16 @@ Copyright (c) Meta Platforms, Inc. and affiliates.
 This source code is licensed under the MIT license found in the
 LICENSE file in the root directory of this source tree.
 -->
+> [!NOTE]
+> This is my fork of [facebookresearch/DCPerf](https://github.com/facebookresearch/DCPerf). It holds the branch
+> `fix-sve-gflops-grace-axion` for [pull request 962](https://github.com/facebookresearch/DCPerf/pull/962).
+> On NVIDIA Grace and Google Axion, the SVE GFLOPS row read counter `r80C1`, which counts non SVE
+> operations. The fix reads `r80C0`, the counter DCPerf already uses for Neoverse V3, and adds a test that
+> fails before the change and passes after it. I also checked the counters on real Neoverse V2 machines
+> on AWS Graviton4 and Google Axion. Grace itself was not tested. A Meta engineer imported the pull request
+> for internal review on 3 December 2026. It is not merged. Everything below this note is the upstream README,
+> unchanged. Alireza Vafisani
+
 # DCPerf
 
 DCPerf is a benchmark suite designed to represent real-world hyperscale
